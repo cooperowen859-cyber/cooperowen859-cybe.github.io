@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quick Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{margin:0;font-family:system-ui;background:#111;color:#eee;display:flex;flex-direction:column;align-items:center}
+    header{padding:1rem;font-size:1.4rem}
+    #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;width:90%;max-width:900px}
+    .card{background:#222;border-radius:8px;padding:.8rem;text-align:center;cursor:pointer;transition:transform .15s}
+    .card:hover{transform:scale(1.05)}
+    iframe{width:100%;height:100%;border:none}
+    #playArea{display:none;position:fixed;inset:0;background:#000;z-index:10}
+    #close{position:fixed;top:.5rem;right:.5rem;background:#e33;color:#fff;border:none;padding:.4rem .8rem;border-radius:4px;z-index:11}
+  </style>
+</head>
+<body>
+<header>Quick Games</header>
+<div id="grid"></div>
+
+<div id="playArea">
+  <button id="close" onclick="closeGame()">✕</button>
+  <iframe id="gameFrame"></iframe>
+</div>
+
+<script>
+const games = [
+  {title:"Tetris",    url:"https://cdn.jsdelivr.net/gh/jakesgordon/javascript-tetris@master/index.html"},
+  {title:"Snake",     url:"https://cdn.jsdelivr.net/gh/quietly-underscore/JSnake@main/index.html"},
+  {title:"Breakout",  url:"https://cdn.jsdelivr.net/gh/cagarweyne/breakout-js@master/index.html"},
+  {title:"2048",      url:"https://cdn.jsdelivr.net/gh/gabrielecirulli/2048@master/index.html"},
+  {title:"Flappy",    url:"https://cdn.jsdelivr.net/gh/nebez/floppybird@gh-pages/index.html"},
+  {title:"Dino",      url:"https://cdn.jsdelivr.net/gh/wayou/t-rex-runner@gh-pages/index.html"},
+  {title:"Asteroids", url:"https://cdn.jsdelivr.net/gh/dmcinnes/HTML5-Asteroids@master/index.html"},
+  {title:"Pac-Man",   url:"https://cdn.jsdelivr.net/gh/livingston/css3-pacman@gh-pages/index.html"}
+];
+
+const grid = document.getElementById('grid');
+games.forEach(g=>{
+  const card = document.createElement('div');
+  card.className='card';
+  card.innerText=g.title;
+  card.onclick=()=>openGame(g.url);
+  grid.appendChild(card);
+});
+
+function openGame(url){
+  document.getElementById('gameFrame').src=url;
+  document.getElementById('playArea').style.display='block';
+}
+function closeGame(){
+  document.getElementById('gameFrame').src='';
+  document.getElementById('playArea').style.display='none';
+}
+</script>
+</body>
+</html>
